@@ -50,8 +50,10 @@ def login():
     d=request.get_json(silent=True) or {};u=db().execute("SELECT * FROM users WHERE username=?",(str(d.get("username","")).strip(),)).fetchone()
     if not u or not check_password_hash(u["password_hash"],str(d.get("password",""))):return jsonify(ok=False,error="Tên tài khoản hoặc mật khẩu chưa đúng."),401
     session["uid"]=u["id"];return state()
-@app.post("/api/logout") 
-    session.clear();return jsonify(ok=True)
+@app.post("/api/logout")
+def logout():
+    session.clear()
+    return jsonify(ok=True)
 @app.get("/api/me")
 def me():return jsonify(ok=True,logged_in=False) if not user() else state()
 @app.post("/api/serve")
